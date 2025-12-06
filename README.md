@@ -1,40 +1,22 @@
 ## aiMapMonitoring
 
-Simple tools to inspect and visualize raw speed measurements exported from VIAtraffic viacloud as `.vcx` (XML) files, as described in the system manual (`file:///home/boutsioukis/coding/aiMapMonitoring/VIATraffic_system_manual_en.pdf`).
+1. Clone the GitHub repository:
+   `git clone https://github.com/boutsioukis/aiMapMonitoring.git`
 
-### Requirements
+2. Create an empty folder named `data` inside the project folder.
 
-- Python 3.9 or newer
-- Recommended Python packages:
-  - `pandas`
-  - `matplotlib`
+3. Scrape the data from your assigned source and paste it into a local `data` folder.
 
-### Installation
+4. Put the scraped data in `01_Raw` in OneDrive.
 
-Install the required packages (for example with `pip`):
+5. Requirements
+   - The project dependencies are listed in `requirements.txt`.
 
-```bash
-pip install pandas matplotlib
-```
-
-### Usage
-
-From the project root, run:
+Install dependencies
+   - Create a virtual environment and install:
 
 ```bash
-python main.py
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
 ```
-
-By default this reads `Export_SID_Edenstraat_LM22_29sep25_all-records.vcx` in the project root. To use another export file:
-
-```bash
-python main.py -f path/to/your_export.vcx
-```
-
-The script prints a brief summary (number of measurements, time range, basic speed statistics) and saves three plots into the `visualizations` folder:
-
-- `time_series.png` – speed over time
-- `speed_histogram.png` – distribution of speed measurements
-- `hourly_profile.png` – average speed per hour of day
-
-
